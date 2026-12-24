@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeBench — Precision Typing Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Entrance Splash -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <svg viewBox="0 0 40 40" width="52" height="52" fill="none" class="splash-logo">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="currentColor" />
+        <path d="M11 13H29V17H22V29H18V17H11V13Z" fill="var(--bg)" />
+        <rect x="24" y="25" width="6" height="4" rx="1" fill="var(--accent-warm)" />
+      </svg>
+      <div class="splash-title">TypeBench</div>
+      <div class="splash-bar"><span class="splash-bar-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- Theme Transition Logo Overlay -->
+  <div class="theme-flash hidden" id="themeFlash" aria-hidden="true">
+    <svg viewBox="0 0 40 40" width="64" height="64" fill="none" class="theme-flash-logo">
+      <rect x="2" y="2" width="36" height="36" rx="9" fill="currentColor" />
+      <path d="M11 13H29V17H22V29H18V17H11V13Z" fill="var(--bg)" />
+      <rect x="24" y="25" width="6" height="4" rx="1" fill="var(--accent-warm)" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Hover-Reveal Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Yon panel">
+      <div class="brand" id="logoTrigger" title="TypeBench">
+        <svg class="brand-logo" viewBox="0 0 40 40" width="34" height="34" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="9" fill="currentColor" />
+          <path d="M11 13H29V17H22V29H18V17H11V13Z" fill="var(--surface)" />
+          <rect x="24" y="25" width="6" height="4" rx="1" fill="var(--accent-warm)" />
+        </svg>
+        <div class="nav-label">
+          <div class="brand-name">TypeBench</div>
+          <div class="brand-sub">Typing Studio</div>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="nav-btn active" data-view="home" title="Bosh sahifa">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span class="nav-label" data-i18n="nav_home">Bosh sahifa</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="practice" title="Mashq">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+          <span class="nav-label" data-i18n="nav_practice">Mashq</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="leaderboard" title="Leaderboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1 0-4h2"/><path d="M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4Z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
+          <span class="nav-label" data-i18n="nav_leaderboard">Leaderboard</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="missions" title="Missiyalar">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="nav-label" data-i18n="nav_missions">Missiyalar</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="fingers" title="Barmoqlar (MAX)">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          <span class="nav-label"><span data-i18n="nav_fingers">Barmoqlar</span> <em class="pill pill-max">MAX</em></span>
+        </button>
+        <button type="button" class="nav-btn" data-view="pricing" title="Tariflar">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span class="nav-label" data-i18n="nav_pricing">Tariflar</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="settings" title="Sozlamalar">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span class="nav-label" data-i18n="nav_settings">Sozlamalar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-lang nav-label">
+        <div class="seg-group seg-group-full" role="group" aria-label="Language">
+          <button type="button" class="seg-btn active" data-lang="uz">UZ</button>
+          <button type="button" class="seg-btn" data-lang="ru">RU</button>
+          <button type="button" class="seg-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="user-chip" id="sidebarUser" data-view="profile" title="Profilni ochish">
+          <div class="avatar-ring tier-free" id="sidebarAvatarRing">
+            <img id="sidebarAvatarImg" class="avatar-img hidden" alt="Avatar" />
+            <span id="sidebarAvatarText">?</span>
+          </div>
+          <div class="nav-label user-meta">
+            <div class="user-name" id="sidebarUserName">Mehmon</div>
+            <div class="user-tier" id="sidebarUserTier">FREE</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- LANDING / HOME VIEW -->
+      <section class="view active" id="view-home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="pill pill-pro" data-i18n="hero_tag">PRECISION TYPING STUDIO</span>
+            <h1 class="hero-title" data-i18n="hero_title">Yozish tezligingizni professional darajaga olib chiqing</h1>
+            <p class="muted hero-desc" data-i18n="hero_desc">O'zbekcha, ruscha va inglizcha matnlar, 5 darajali missiyalar (Easy dan Hell gacha), real Leaderboard bellashuvi va 10-barmoqli trenajyor — barchasi bitta toza studiyada.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn-primary btn-lg" id="heroTryBtn" data-i18n="hero_cta">Sinab ko'rish</button>
+              <button type="button" class="btn-secondary btn-lg" data-goto="missions" data-i18n="nav_missions">Missiyalar</button>
+            </div>
+          </div>
+
+          <div class="hero-mascot" aria-hidden="true">
+            <svg viewBox="0 0 220 200" width="220" height="200" fill="none" class="hero-mascot-svg">
+              <!-- Desk base -->
+              <rect x="20" y="170" width="180" height="10" rx="5" fill="var(--border)" />
+              <!-- Antenna -->
+              <rect x="105" y="14" width="10" height="20" rx="5" fill="var(--accent-warm)" />
+              <circle cx="110" cy="12" r="7" fill="var(--accent)" />
+              <!-- Head / Body -->
+              <rect x="42" y="34" width="136" height="108" rx="24" fill="var(--surface)" stroke="var(--accent)" stroke-width="4" />
+              <!-- Visor Screen -->
+              <rect x="58" y="52" width="104" height="62" rx="14" fill="var(--bg)" stroke="var(--border)" stroke-width="2" />
+              <!-- Eyes -->
+              <circle cx="88" cy="80" r="9" fill="var(--accent)" />
+              <circle cx="91" cy="77" r="3" fill="var(--surface)" />
+              <circle cx="132" cy="80" r="9" fill="var(--accent)" />
+              <circle cx="135" cy="77" r="3" fill="var(--surface)" />
+              <!-- Smile -->
+              <path d="M94 98Q110 108 126 98" stroke="var(--accent-warm)" stroke-width="4" stroke-linecap="round" />
+              <!-- Mini Keyboard -->
+              <rect x="54" y="148" width="112" height="22" rx="6" fill="var(--accent)" />
+              <rect x="64" y="154" width="14" height="5" rx="2" fill="var(--surface)" />
+              <rect x="84" y="154" width="14" height="5" rx="2" fill="var(--surface)" />
+              <rect x="104" y="154" width="14" height="5" rx="2" fill="var(--surface)" />
+              <rect x="124" y="154" width="32" height="5" rx="2" fill="var(--accent-warm)" />
+            </svg>
+            <div class="hero-mascot-caption">BenchBot · TypeBench Mascot</div>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-i18n="feat1_t">3 Til va 4 Rejim</h3>
+            <p class="muted" data-i18n="feat1_d">UZ, RU, EN tillarida matn, so'zlar, uzun va kalta so'zlar hamda o'z matningiz (+).</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3 data-i18n="feat2_t">Easy dan Hell gacha</h3>
+            <p class="muted" data-i18n="feat2_d">5 qiyinlik darajasidagi missiyalar, sticker badge'lar va maqsadga pin qilish.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4a2 2 0 0 1 0-4h2"/><path d="M18 9h2a2 2 0 0 0 0-4h-2"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4Z"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>
+            </div>
+            <h3 data-i18n="feat3_t">Real Leaderboard</h3>
+            <p class="muted" data-i18n="feat3_d">Kunlik, haftalik va oylik reytingda boshqalar bilan to'g'ridan-to'g'ri bellashing.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            </div>
+            <h3 data-i18n="feat4_t">Chuqur Analitika</h3>
+            <p class="muted" data-i18n="feat4_d">Raw WPM, barqarorlik, zaif harflar tahlili va 10 barmoqli MAX trenajyor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRACTICE VIEW -->
+      <section class="view" id="view-practice">
+        <header class="view-header">
+          <div class="toolbar">
+            <div class="seg-group" role="group" aria-label="Mode">
+              <button type="button" class="seg-btn active" data-mode="text" data-i18n="mode_text">Matn</button>
+              <button type="button" class="seg-btn" data-mode="words" data-i18n="mode_words">So'zlar</button>
+              <button type="button" class="seg-btn" data-mode="long" data-i18n="mode_long">Uzun</button>
+              <button type="button" class="seg-btn" data-mode="short" data-i18n="mode_short">Kalta</button>
+              <button type="button" class="seg-btn seg-add" id="customTextBtn" title="O'zingiz matn qo'shish">+</button>
+            </div>
+
+            <div class="seg-group" role="group" aria-label="Duration">
+              <button type="button" class="seg-btn" data-time="15">15s</button>
+              <button type="button" class="seg-btn active" data-time="30">30s</button>
+              <button type="button" class="seg-btn" data-time="60">60s</button>
+            </div>
+
+            <button type="button" class="btn-secondary btn-sm" id="targetGoalBtn">Maqsad: <span id="targetWpmLabel">Off</span></button>
+          </div>
+
+          <!-- Mascot -->
+          <div class="mascot-box" id="mascotBox" title="BenchBot — TypeBench Mascot">
+            <svg viewBox="0 0 64 56" width="56" height="49" fill="none" class="mascot-svg">
+              <rect x="8" y="10" width="48" height="38" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5" />
+              <rect x="13" y="15" width="38" height="24" rx="6" fill="var(--bg)" />
+              <circle cx="24" cy="27" r="3.5" fill="var(--accent)" class="mascot-eye" />
+              <circle cx="40" cy="27" r="3.5" fill="var(--accent)" class="mascot-eye" />
+              <path d="M26 33Q32 37 38 33" stroke="var(--accent-warm)" stroke-width="2.5" stroke-linecap="round" class="mascot-mouth" />
+              <rect x="29" y="3" width="6" height="7" rx="2" fill="var(--accent-warm)" />
+              <rect x="20" y="48" width="24" height="4" rx="2" fill="var(--accent)" />
+            </svg>
+            <span class="mascot-mood" id="mascotMood">Tayyor!</span>
+          </div>
+        </header>
+
+        <!-- Active Pinned Goals / Challenge Bar -->
+        <div class="active-goals-bar hidden" id="activeGoalsBar"></div>
+
+        <div class="hud-strip">
+          <div class="hud-card">
+            <span class="hud-label" data-i18n="hud_time">Vaqt</span>
+            <span class="hud-value" id="timeDisplay">30</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">WPM</span>
+            <span class="hud-value" id="wpmDisplay">0</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label" data-i18n="hud_acc">Aniqlik</span>
+            <span class="hud-value" id="accDisplay">100%</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label" data-i18n="hud_best">Rekord</span>
+            <span class="hud-value" id="bestDisplay">—</span>
+          </div>
+        </div>
+
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="typing-stage" id="typingPanel" tabindex="0">
+          <input
+            type="text"
+            id="hiddenInput"
+            class="hidden-input"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <div class="words-viewport">
+            <div class="words" id="words"></div>
+          </div>
+          <div class="stage-hint" id="focusHint" data-i18n="stage_hint">Yozishni boshlash uchun bosing yoki klaviaturadan yozing</div>
+        </div>
+
+        <!-- Results -->
+        <section class="results hidden" id="results" aria-live="polite">
+          <div class="results-top">
+            <div>
+              <h2 data-i18n="res_title">Natija va Analitika</h2>
+              <p class="muted" id="resultsSubtitle" data-i18n="res_saved">Avtomatik saqlandi</p>
+            </div>
+            <div class="results-actions">
+              <span class="record-badge hidden" id="recordBadge" data-i18n="res_record">Yangi Rekord!</span>
+              <button type="button" class="btn-primary" id="restartBtn" data-i18n="btn_restart">Qayta boshlash</button>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <div class="stat-box stat-primary">
+              <span class="stat-label">WPM</span>
+              <span class="stat-value" id="resWpm">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Aniqlik</span>
+              <span class="stat-value" id="resAcc">0%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">To'g'ri belgilar</span>
+              <span class="stat-value" id="resCorrect">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Xatolar</span>
+              <span class="stat-value" id="resErrors">0</span>
+            </div>
+          </div>
+
+          <div class="pro-panel">
+            <div class="panel-head">
+              <h3>Chuqur Analitika</h3>
+              <span class="pill pill-pro">PRO</span>
+            </div>
+            <div class="analytics-grid analytics-grid-3">
+              <div class="stat-box">
+                <span class="stat-label">Raw WPM</span>
+                <span class="stat-value" id="resRawWpm">0</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Barqarorlik</span>
+                <span class="stat-value" id="resConsistency">0%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Zaif harf</span>
+                <span class="stat-value" id="resWeakKey">—</span>
+              </div>
+            </div>
+            <div class="tips-box">
+              <h4>Tezlikni oshirish maslahatlari</h4>
+              <ul id="tipsList"></ul>
+            </div>
+            <div class="lock-overlay hidden" id="proLock">
+              <p><strong>Chuqur Analitika</strong> — Pro ($4/oy) va Max ($9/oy) tariflarida ochiladi.</p>
+              <button type="button" class="btn-secondary" data-goto="pricing">Tarifga o'tish</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="bottom-bar">
+          <button type="button" class="btn-secondary" id="resetBtn" data-i18n="btn_refresh">Yangilash</button>
+          <span class="muted"><kbd>Tab</kbd> + <kbd>Enter</kbd> <span data-i18n="hint_restart">qayta boshlash</span></span>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD VIEW -->
+      <section class="view" id="view-leaderboard">
+        <header class="view-header">
+          <div>
+            <h1>Leaderboard</h1>
+            <p class="muted">Real foydalanuvchilar reytingi — istalgan odam bilan bellashing</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Leaderboard period">
+            <button type="button" class="seg-btn active" data-lb-period="daily">Kunlik</button>
+            <button type="button" class="seg-btn" data-lb-period="weekly">Haftalik</button>
+            <button type="button" class="seg-btn" data-lb-period="monthly">Oylik</button>
+          </div>
+        </header>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Tarif</th>
+                <th>WPM</th>
+                <th>Aniqlik</th>
+                <th>Bellashuv</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+          </table>
+          <p class="empty-state hidden" id="lbEmpty">Hozircha natijalar yo'q. Birinchi bo'lib test topshiring!</p>
+        </div>
+      </section>
+
+      <!-- MISSIONS / ACHIEVEMENTS VIEW -->
+      <section class="view" id="view-missions">
+        <header class="view-header">
+          <div>
+            <h1>Missiyalar va Badge'lar</h1>
+            <p class="muted">Vazifalarni bajaring, sticker/badge oling va maqsadlarga joylang</p>
+          </div>
+        </header>
+
+        <div class="missions-grid" id="missionsGrid"></div>
+      </section>
+
+      <!-- FINGERS (MAX ONLY) -->
+      <section class="view" id="view-fingers">
+        <header class="view-header">
+          <div>
+            <h1>Barmoqlar Mashqi</h1>
+            <p class="muted">Faqat MAX tarifi uchun 10-barmoqli trenajyor</p>
+          </div>
+          <span class="pill pill-max">MAX</span>
+        </header>
+
+        <div class="card lock-card" id="fingersLocked">
+          <h2>Bu bo'lim yopiq</h2>
+          <p class="muted">Free va Pro foydalanuvchilar kira olmaydi. Ochish uchun <strong>MAX</strong> tarifiga o'ting.</p>
+          <button type="button" class="btn-primary" data-goto="pricing">MAX tarifini olish</button>
+        </div>
+
+        <div class="card hidden" id="fingersUnlocked">
+          <div class="finger-toolbar">
+            <div class="seg-group" role="group" aria-label="Finger difficulty">
+              <button type="button" class="seg-btn active" data-fdiff="home">Asosiy qator</button>
+              <button type="button" class="seg-btn" data-fdiff="full">To'liq klaviatura</button>
+              <button type="button" class="seg-btn" data-fdiff="hard">Qiyin (Tezkor)</button>
+            </div>
+            <div class="finger-stats">
+              <div>To'g'ri: <strong id="fingerHits">0</strong></div>
+              <div>Xato: <strong id="fingerMisses">0</strong></div>
+              <div>Seriya: <strong id="fingerStreak">0</strong></div>
+            </div>
+          </div>
+
+          <div class="finger-prompt">
+            <span class="muted">Bosish kerak bo'lgan tugma:</span>
+            <div class="target-key" id="targetKey">F</div>
+            <div class="target-finger" id="targetFinger">Chap ko'rsatkich barmoq</div>
+          </div>
+
+          <div class="finger-keyboard" id="fingerKeyboard"></div>
+
+          <!-- Left & Right Hands SVG -->
+          <div class="hands-stage" aria-hidden="true">
+            <div class="hand-wrap">
+              <svg viewBox="0 0 180 140" width="180" height="140" fill="none" class="hand-svg">
+                <rect x="40" y="66" width="90" height="62" rx="18" fill="var(--bg)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="L1" x="26" y="42" width="18" height="46" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="L2" x="48" y="20" width="20" height="58" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="L3" x="72" y="10" width="20" height="64" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="L4" x="96" y="22" width="20" height="56" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="THUMB" x="122" y="72" width="36" height="20" rx="10" transform="rotate(-18 122 72)" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+              </svg>
+              <span class="muted">Chap qo'l</span>
+            </div>
+
+            <div class="hand-wrap">
+              <svg viewBox="0 0 180 140" width="180" height="140" fill="none" class="hand-svg">
+                <rect x="50" y="66" width="90" height="62" rx="18" fill="var(--bg)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="THUMB" x="22" y="62" width="36" height="20" rx="10" transform="rotate(18 22 62)" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="R4" x="64" y="22" width="20" height="56" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="R3" x="88" y="10" width="20" height="64" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="R2" x="112" y="20" width="20" height="58" rx="10" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+                <rect data-finger="R1" x="136" y="42" width="18" height="46" rx="9" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="2" />
+              </svg>
+              <span class="muted">O'ng qo'l</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING VIEW -->
+      <section class="view" id="view-pricing">
+        <header class="view-header">
+          <div>
+            <h1>Tariflar</h1>
+            <p class="muted">Uzcard / Humo yoki promo kod orqali faollashtiring</p>
+          </div>
+        </header>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-head">
+              <h3>Free</h3>
+              <div class="price">$0<span>/oy</span></div>
+            </div>
+            <ul class="price-list">
+              <li>UZ / RU / EN tillari</li>
+              <li>4 ta rejim + o'z matningiz</li>
+              <li>Asosiy natija va rekord</li>
+              <li>Missiyalar va Leaderboard</li>
+            </ul>
+            <button type="button" class="btn-secondary" data-open-checkout="free">Free tanlash</button>
+          </div>
+
+          <div class="price-card price-featured">
+            <div class="price-head">
+              <h3>Pro</h3>
+              <div class="price">$4<span>/oy</span></div>
+            </div>
+            <ul class="price-list">
+              <li>Chuqur analitika (Raw WPM, Barqarorlik)</li>
+              <li>Zaif harf tahlili + maslahatlar</li>
+              <li>Profil atrofida PRO ramka</li>
+              <li>Promo kod qo'llab-quvvatlash</li>
+            </ul>
+            <button type="button" class="btn-primary" data-open-checkout="pro">Pro olish</button>
+          </div>
+
+          <div class="price-card">
+            <div class="price-head">
+              <h3>Max</h3>
+              <div class="price">$9<span>/oy</span></div>
+            </div>
+            <ul class="price-list">
+              <li>Pro'dagi barcha imkoniyatlar</li>
+              <li>Barmoqlar mashqi (eksklyuziv)</li>
+              <li>Profil atrofida MAX ramka</li>
+              <li>Promo kod qo'llab-quvvatlash</li>
+            </ul>
+            <button type="button" class="btn-secondary" data-open-checkout="max">Max olish</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section class="view" id="view-settings">
+        <header class="view-header">
+          <div>
+            <h1>Sozlamalar</h1>
+            <p class="muted">Ovoz, mavzu, profil rasmi va ismni boshqaring</p>
+          </div>
+        </header>
+
+        <div class="card settings-card">
+          <div class="setting-row">
+            <div>
+              <strong>Mavzu (Light / Dark)</strong>
+              <p class="muted">Almashtirganda logo animatsiyasi bilan o'tadi</p>
+            </div>
+            <button type="button" class="btn-secondary" id="themeToggle">Light</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Xato ovozi</strong>
+              <p class="muted">Noto'g'ri harf bosilganda qisqa ovoz chiqadi</p>
+            </div>
+            <button type="button" class="btn-secondary" id="soundToggle">Ovoz: ON</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Profil rasmi</strong>
+              <p class="muted">Kompyuterdan rasm yuklang (local database)</p>
+            </div>
+            <label class="btn-secondary file-btn">
+              Rasm tanlash
+              <input type="file" id="avatarUpload" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Ismni o'zgartirish</strong>
+              <p class="muted">Leaderboard'da shu ism ko'rinadi</p>
+            </div>
+            <div class="inline-form">
+              <input type="text" id="settingsNameInput" placeholder="Ismingiz" />
+              <button type="button" class="btn-primary btn-sm" id="saveSettingsNameBtn">Saqlash</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE VIEW -->
+      <section class="view" id="view-profile">
+        <header class="view-header">
+          <div>
+            <h1>Profil</h1>
+            <p class="muted">Google bilan kiring yoki ism/Gmail kiriting</p>
+          </div>
+        </header>
+
+        <div class="profile-layout">
+          <div class="card profile-hero">
+            <div class="avatar-ring avatar-ring-lg tier-free" id="profileAvatarRing">
+              <img id="profileAvatarImg" class="avatar-img hidden" alt="Profile avatar" />
+              <span id="profileAvatarText">?</span>
+            </div>
+            <h2 id="profileDisplayName">Mehmon</h2>
+            <p class="muted" id="profileDisplayEmail">Tizimga kirmagansiz</p>
+            <div class="profile-badges" id="profileBadges"></div>
+          </div>
+
+          <div class="card form-card">
+            <button type="button" class="btn-google" id="googleSignInBtn">
+              <span class="g-dot">G</span> Google bilan kirish
+            </button>
+            <div class="or-line"><span>yoki</span></div>
+            <form id="profileForm">
+              <div class="field">
+                <label for="inputName">Ismingiz</label>
+                <input type="text" id="inputName" placeholder="Masalan: Azizbek" required />
+              </div>
+              <div class="field">
+                <label for="inputEmail">Gmail manzilingiz</label>
+                <input type="email" id="inputEmail" placeholder="example@gmail.com" required />
+              </div>
+              <div class="form-footer">
+                <button type="submit" class="btn-primary">Saqlash</button>
+                <span class="saved-msg hidden" id="profileSavedMsg">Saqlandi!</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <p class="subtle-admin-row">
+          <span>TypeBench Studio v3.0</span>
+          <button type="button" class="hidden-dot" id="adminDot" aria-label="Admin">·</button>
+        </p>
+      </section>
+
+      <!-- HIDDEN ADMIN VIEW -->
+      <section class="view" id="view-admin">
+        <header class="view-header">
+          <div>
+            <h1>Admin Panel</h1>
+            <p class="muted">Ro'yxatdan o'tgan barcha foydalanuvchilar (local database)</p>
+          </div>
+          <button type="button" class="btn-secondary" id="adminCloseBtn">Chiqish</button>
+        </header>
+
+        <div class="hud-strip hud-strip-3">
+          <div class="hud-card">
+            <span class="hud-label">Jami foydalanuvchilar</span>
+            <span class="hud-value" id="admTotalUsers">0</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Pro / Max</span>
+            <span class="hud-value" id="admPaidUsers">0</span>
+          </div>
+          <div class="hud-card">
+            <span class="hud-label">Eng yuqori WPM</span>
+            <span class="hud-value" id="admTopWpm">0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ism</th>
+                <th>Gmail</th>
+                <th>WPM</th>
+                <th>Tarif</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Text Modal -->
+  <div class="modal hidden" id="customModal">
+    <div class="modal-card">
+      <h3>O'zingiz matn qo'shing</h3>
+      <textarea id="customTextArea" rows="5" placeholder="Matnni bu yerga kiriting..."></textarea>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelCustomBtn">Bekor qilish</button>
+        <button type="button" class="btn-primary" id="saveCustomBtn">Boshlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Target WPM Goal Modal -->
+  <div class="modal hidden" id="targetModal">
+    <div class="modal-card">
+      <h3>Maqsad rejimi (Target WPM)</h3>
+      <p class="muted">Qaysi WPM tezlikka erishmoqchisiz?</p>
+      <input type="number" id="targetWpmInput" min="10" max="250" placeholder="Masalan: 60" />
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="clearTargetBtn">O'chirish</button>
+        <button type="button" class="btn-primary" id="saveTargetBtn">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Uzcard / Humo + Promo Code) -->
+  <div class="modal hidden" id="checkoutModal">
+    <div class="modal-card">
+      <h3 id="checkoutTitle">Tarifni faollashtirish</h3>
+      <p class="muted">Demo to'lov oynasi — haqiqiy pul yechilmaydi.</p>
+
+      <div class="seg-group" role="group" aria-label="Card type">
+        <button type="button" class="seg-btn active" data-card-type="uzcard">Uzcard</button>
+        <button type="button" class="seg-btn" data-card-type="humo">Humo</button>
+      </div>
+
+      <div class="field">
+        <label for="cardNumber">Karta raqami</label>
+        <input type="text" id="cardNumber" maxlength="19" placeholder="8600 0000 0000 0000" />
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="cardDate">Muddat</label>
+          <input type="text" id="cardDate" maxlength="5" placeholder="MM/YY" />
+        </div>
+        <div class="field">
+          <label for="cardCvv">CVV</label>
+          <input type="password" id="cardCvv" maxlength="4" placeholder="123" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="promoInput">Promo kod (ixtiyoriy)</label>
+        <input type="text" id="promoInput" placeholder="Promo kodni kiriting" />
+      </div>
+      <p class="error-text hidden" id="checkoutError"></p>
+      <p class="saved-msg hidden" id="checkoutSuccess"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelCheckoutBtn">Bekor qilish</button>
+        <button type="button" class="btn-primary" id="confirmCheckoutBtn">Faollashtirish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Congratulations Modal (PRO / MAX) -->
+  <div class="modal hidden" id="congratsModal">
+    <div class="modal-card congrats-card">
+      <div class="congrats-icon">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z"/></svg>
+      </div>
+      <h2 id="congratsTitle">Tabriklaymiz!</h2>
+      <p class="muted" id="congratsDesc">Sizning PRO tarifingiz muvaffaqiyatli faollashtirildi.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="congratsCloseBtn">Boshlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Password Modal -->
+  <div class="modal hidden" id="adminModal">
+    <div class="modal-card">
+      <h3>Admin kirish</h3>
+      <p class="muted">Parolni kiriting.</p>
+      <input type="password" id="adminPasswordInput" placeholder="Parol" />
+      <p class="error-text hidden" id="adminError">Noto'g'ri parol</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="cancelAdminBtn">Bekor qilish</button>
+        <button type="button" class="btn-primary" id="loginAdminBtn">Kirish</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
