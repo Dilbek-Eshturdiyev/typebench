@@ -1,0 +1,18 @@
+{
+  "name": "typebench",
+  "version": "3.0.0",
+  "description": "Minimalist Precision Typing Studio with 3 languages, 5-tier missions, Supabase leaderboard, and 10-finger trainer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "typing-test",
+    "wpm",
+    "supabase",
+    "javascript",
+    "uzbek"
+  ],
+  "author": "Dilbek Eshturdiyev",
+  "license": "MIT"
+}
