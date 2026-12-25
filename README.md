@@ -1,22 +1,50 @@
-# TypeBench
+# TypeBench — Precision Typing Studio
 
-Minimalist, distraction-free WPM typing speed test built with pure **HTML, CSS, and JavaScript**. Designed with solid neutral colors, crisp typography, and zero neon or gradients.
+![TypeBench](https://img.shields.io/badge/TypeBench-v3.0-191816?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-UZ%20%7C%20RU%20%7C%20EN-c2410c?style=flat-square)
+![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS%20%7C%20Supabase-1d4ed8?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-1b5e34?style=flat-square)
 
-## Features
+A calm, distraction-free, solid-color typing studio built with **zero frontend frameworks** (pure HTML, CSS, JavaScript) and backed by **Supabase** + **Google OAuth** (with a zero-dependency Node.js fallback server).
 
-- **UZ / EN word banks** — switch languages instantly
-- **15s / 30s / 60s** test durations
-- **Live metrics** — WPM, accuracy %, countdown timer
-- **Local high scores** — saved per language and duration via `localStorage`
-- **Light & Dark themes** — warm neutral palettes with high contrast
-- **Keyboard shortcut** — `Tab` + `Enter` to restart quickly
+**Live Demo:** https://typebench-studio.netlify.app
+
+---
+
+## Screenshots
+
+### Home & BenchBot Mascot
+![TypeBench Home](screenshots/home.png)
+
+### Practice Studio
+![TypeBench Practice](screenshots/practice.png)
+
+---
+
+## Key Features
+
+- **Full 3-Language UI & Word Banks (`UZ`, `RU`, `EN`)** — switch the entire interface and typing prompts instantly from the hover-reveal sidebar.
+- **4 Typing Modes + Custom Text (`+`)** — Text, Words, Long Words, Short Words, or paste your own custom passage.
+- **5-Tier Missions (`Easy`, `Mid`, `Hard`, `Extreme`, `Hell`)** — earn SVG sticker badges and pin active missions above the typing stage.
+- **Live Leaderboard & Head-to-Head Challenge** — Daily, Weekly, and Monthly rankings synced with Supabase, plus a **Challenge** button to race against any player's WPM.
+- **Free / Pro / Max Tiers** — Free basic metrics, Pro deep analytics (Raw WPM, consistency, weak-key tips), and Max exclusive **10-Finger QWERTY Trainer** with interactive Left/Right hand SVG guides.
+- **Smooth Light / Dark Themes** — animated logo transition and error sound feedback (Web Audio API).
+
+---
 
 ## Run Locally
 
-Open `index.html` in any modern browser. No build step or dependencies required.
+### Static (no build step)
+Open `index.html` in any modern browser.
 
-## Deploy on GitHub Pages
+### With Node.js Backend
+```bash
+npm start
+# Runs at http://localhost:3001
+```
 
-1. Push this folder to a GitHub repository.
-2. Go to **Settings → Pages**.
-3. Select the `main` branch and `/ (root)` folder, then click **Save**.
+---
+
+## License
+
+MIT © [Dilbek Eshturdiyev](https://github.com/Dilbek-Eshturdiyev)
